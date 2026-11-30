@@ -25,8 +25,8 @@ COPY . .
 # Install PHP dependencies
 RUN composer install --no-dev --optimize-autoloader
 
-# Clear caches and prepare Laravel
-RUN php artisan optimize:clear
+# Clear file-based caches only (do not touch the database during build)
+RUN php artisan config:clear && php artisan route:clear && php artisan view:clear
 
 # Expose port
 EXPOSE 8080
